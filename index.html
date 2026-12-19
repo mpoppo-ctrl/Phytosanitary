@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نمونهٔ آزمایشی جستجوی سند</title>
+<meta name="claude:search" content="A generic demo page with a document search form. After searching, a link opens a viewer that shows an image the person picks from their own device. Clearly labeled as a demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3ee;--card:#fff;--ink:#15281b;--muted:#5b6b60;--line:#cdd9cf;--accent:#2f7d46;--link:#0b6bcb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a13;--card:#18261d;--ink:#e6f0e8;--muted:#9bb0a1;--line:#2b4033;--accent:#4aa466;--link:#6db3ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a13;--card:#18261d;--ink:#e6f0e8;--muted:#9bb0a1;--line:#2b4033;--accent:#4aa466;--link:#6db3ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;padding:20px}
+main{width:100%;max-width:440px}
+.banner{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 14px}
+label{display:block;font-size:.9rem;margin:12px 0 4px}
+input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+button.go{width:100%;margin-top:16px;padding:11px;border:0;border-radius:6px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+#result{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:none}
+#result a{color:var(--link);cursor:pointer;text-decoration:underline}
+.pick{margin-top:14px;font-size:.85rem;color:var(--muted)}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+#viewer.open{display:flex}
+#viewer .box{background:var(--card);border-radius:10px;padding:12px;max-width:100%;max-height:100%;overflow:auto;text-align:center}
+#viewer img{max-width:100%;max-height:70vh;display:block;margin:0 auto 10px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <div class="banner">این یک صفحهٔ نمونهٔ آزمایشی است و به هیچ سازمان یا سامانهٔ رسمی مرتبط نیست.</div>
+  <div class="card">
+    <h1>جستجوی سند</h1>
+    <label for="d">تاریخ</label><input id="d" type="date">
+    <label for="p">محل</label>
+    <select id="p"><option>استان ۱</option><option>استان ۲</option></select>
+    <label for="s">شماره سریال</label><input id="s" inputmode="numeric" dir="ltr">
+    <button class="go" id="search" type="button">جستجو</button>
+    <div id="result">سند پیدا شد. <a id="open" role="button" tabindex="0">(مشاهدهٔ سند)</a></div>
+    <div class="pick">
+      <label for="f">ابتدا تصویر دلخواهت را انتخاب کن:</label>
+      <input id="f" type="file" accept="image/*">
+    </div>
+  </div>
+</main>
+<div id="viewer" role="dialog" aria-modal="true">
+  <div class="box"><img id="img" alt="تصویر انتخاب‌شده"><button class="go" id="close" type="button" style="margin-top:0">بستن</button></div>
+</div>
+<script>
+const f=document.getElementById('f'),img=document.getElementById('img'),v=document.getElementById('viewer'),res=document.getElementById('result');
+let url=null;
+f.addEventListener('change',()=>{if(url)URL.revokeObjectURL(url);url=f.files[0]?URL.createObjectURL(f.files[0]):null;img.src=url||''});
+document.getElementById('search').onclick=()=>{res.style.display='block'};
+function show(){if(!url){alert&&0;res.insertAdjacentHTML('beforeend','<div style="color:var(--muted);font-size:.85rem">ابتدا یک تصویر انتخاب کن.</div>');return}v.classList.add('open')}
+document.getElementById('open').onclick=show;
+document.getElementById('open').onkeydown=e=>{if(e.key==='Enter')show()};
+document.getElementById('close').onclick=()=>v.classList.remove('open');
+v.addEventListener('click',e=>{if(e.target===v)v.classList.remove('open')});
+</script>
+</body>
+</html>
